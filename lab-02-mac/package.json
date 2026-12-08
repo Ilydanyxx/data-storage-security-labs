@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node src/cli.js", "test": "node --test" }
+  "scripts": { "start": "node src/cli.js", "test": "node --test --test-reporter=tap" }
 }

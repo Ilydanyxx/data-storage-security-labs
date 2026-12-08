@@ -191,7 +191,7 @@ function createEngine(model, directory) {
       return JSON.parse(fs.readFileSync(file, 'utf8'));
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
-      const state = { users: [], objects: [], audit: [], auditMode: 'all', ...model.initial };
+      const state = { users: [], objects: [], audit: [], auditMode: 'all', ...structuredClone(model.initial) };
       const admin = addUser(state, model, 'admin', 'Admin-demo-42', true);
       const demo = addUser(state, model, 'demo', 'User-demo-42');
       model.seed(state, admin, demo);
