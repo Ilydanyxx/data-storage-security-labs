@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.tmp
+.env*
+*.pem
+*.key
+/reports/
+**/data/*
+!**/data/.gitkeep
+__pycache__/
