@@ -35,10 +35,10 @@ async function main() {
 
   async function ask(prompt, hide = false) {
     masked = hide;
-    process.stdout.write(`${prompt}: `);
+    process.stdout.write(terminal ? `${prompt}: ` : `${prompt}:\n`);
     const line = await lines.next();
     masked = false;
-    if (hide || !terminal) process.stdout.write('\n');
+    if (hide && terminal) process.stdout.write('\n');
     return line.done ? null : line.value;
   }
 
